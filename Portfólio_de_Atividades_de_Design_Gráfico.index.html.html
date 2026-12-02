@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Portfólio de Design Gráfico — Aldenize Melo da Silva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared tokens */
+      --positive: #156d38;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative + Bauhaus oversized display) */
+      --display-size: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Specimen tokens (100% grounded in source palettes, WCAG AA compliant) */
+      --specimen-90s-teal: #008080;
+      --specimen-90s-magenta: #a50064;
+      --specimen-90s-yellow: #ffd900;
+      --specimen-90s-screen: #d9f2ee;
+      --specimen-90s-crt: #d8d2c5;
+
+      --specimen-ad2-orange: #f27d24;
+      --specimen-ad2-green: #4fa66a;
+      --specimen-ad2-yellow: #f7c93b;
+      --specimen-ad2-beige: #eadbc3;
+
+      --specimen-ad3-blue: #9fd0eb;
+      --specimen-ad3-rose: #f3b8c8;
+
+      --specimen-ad4-orange: #f47920;
+      --specimen-ad4-orange-ink: #b24300;
+      --specimen-ad4-green: #52a85b;
+      --specimen-ad4-white: #ffffff;
+
+      --specimen-f3-red: #b80f0a;
+      --specimen-f3-white: #ffffff;
+      --specimen-f3-silver: #d4d0c8;
+
+      --specimen-checker-a: #ffffff;
+      --specimen-checker-b: #d9d4cb;
+      --specimen-room-wall: #dfd8cc;
+      --specimen-room-shelf: #b6ab99;
+      --specimen-skin: #eab896;
+      --specimen-hair: #2b211b;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      font-style: normal;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+    li + li { margin-top: var(--space-xs); }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-align: left;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-lg);
+    }
+
+    /* Bauhaus Block */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-flat {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .block-yellow {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-lg);
+    }
+    .block-blue {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      padding: var(--space-lg);
+    }
+    .block-blue h3, .block-blue p, .block-blue .label-voice {
+      color: var(--on-tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-primary:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-active,
+    .btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-active:hover,
+    .btn[aria-pressed="true"]:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn-blue:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-reviewed {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .btn-reviewed:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tags (never pills, square medium border) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .tag-black {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tag-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Inline links */
+    .inline-link {
+      color: var(--tertiary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-size: inherit;
+    }
+    .inline-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      text-decoration: none;
+    }
+
+    /* Section Opening (One-accent rule) */
+    .section-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--space-sm) solid var(--section-accent, var(--primary));
+    }
+    .accent-blue { --section-accent: var(--tertiary); }
+    .accent-yellow { --section-accent: var(--primary-container); }
+    .accent-red { --section-accent: var(--secondary); }
+    .accent-black { --section-accent: var(--primary); }
+
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .section-heading-group {
+      flex: 1 1 360px;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Cover & Institutional Banner */
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-thick);
+      margin-bottom: var(--space-lg);
+    }
+    .capa-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .capa-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      margin-top: var(--space-md);
+      max-width: 55ch;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-block: var(--space-xs);
+    }
+
+    /* Index Navigation Directory */
+    .index-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-container);
+    }
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .index-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .index-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .index-card.is-featured {
+      background: var(--primary-container);
+    }
+    .index-card.is-dimmed {
+      opacity: 0.38;
+    }
+    .index-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Asymmetric 2-column content layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .prose-card h3 {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Container queries inside interactive studios */
+    .studio-wrapper {
+      container-type: inline-size;
+    }
+    .studio-inner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    @container (min-width: 560px) {
+      .studio-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: var(--space-md);
+        align-items: start;
+      }
+    }
+
+    /* Specimen Highlighting */
+    .specimen-box {
+      border: var(--border-thick);
+      background: var(--specimen-ad4-white);
+      padding: var(--space-md);
+      position: relative;
+    }
+    .zone-dim {
+      opacity: 0.28;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .zone-focus {
+      outline: 4px solid var(--tertiary);
+      outline-offset: 3px;
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* AD1 90s Infographic */
+    .ad1-canvas {
+      border: var(--border-thick);
+      background: var(--specimen-90s-teal);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface);
+    }
+    .ad1-header-band {
+      background: var(--specimen-90s-yellow);
+      border: var(--border-thick);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .ad1-body-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .ad1-panel {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .ad1-cta-band {
+      background: var(--specimen-90s-magenta);
+      color: var(--on-primary);
+      border: var(--border-thick);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .ad1-cta-band h4, .ad1-cta-band p {
+      color: var(--on-primary);
+    }
+    .reading-step {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      margin-bottom: var(--space-xs);
+    }
+    .reading-step.is-hidden { display: none; }
+
+    /* AD2 AlfaLeca Mood Board */
+    .moodboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mood-tile {
+      border: var(--border-thick);
+      padding: var(--space-md);
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .mood-tile.tile-orange { background: var(--specimen-ad2-orange); color: var(--on-surface); }
+    .mood-tile.tile-green { background: var(--specimen-ad2-green); color: var(--on-surface); }
+    .mood-tile.tile-yellow { background: var(--specimen-ad2-yellow); color: var(--on-surface); }
+    .mood-tile.tile-beige { background: var(--specimen-ad2-beige); color: var(--on-surface); }
+    .mood-tile.is-selected {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    /* AD3 Poster & Sandbox */
+    .ad3-poster {
+      border: var(--border-thick);
+      background: var(--specimen-ad3-blue);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .ad3-poster-rose {
+      background: var(--specimen-ad3-rose);
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .ad3-poster-blue {
+      background: var(--specimen-ad3-blue);
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sandbox-stage {
+      border: var(--border-thick);
+      background: var(--specimen-ad4-white);
+      padding: var(--space-md);
+      min-height: 290px;
+      display: grid;
+      gap: var(--space-md);
+    }
+    /* Dynamic sandbox states controlled via classes */
+    .sb-card {
+      padding: var(--space-sm);
+      background: var(--specimen-ad4-white);
+      border: 1px solid var(--outline-variant);
+    }
+    .sandbox-stage.has-contrast .sb-header {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sandbox-stage.has-contrast .sb-header h4 {
+      color: var(--on-primary);
+      font-size: var(--subhead-size);
+    }
+    .sandbox-stage:not(.has-contrast) .sb-header h4 {
+      font-size: var(--body-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .sandbox-stage.has-repetition .sb-card {
+      border: var(--border-thick);
+      background: var(--specimen-ad3-rose);
+    }
+    .sandbox-stage.has-repetition .sb-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .sandbox-stage:not(.has-repetition) .sb-badge {
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .sandbox-stage.has-alignment .sb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      text-align: left;
+    }
+    .sandbox-stage:not(.has-alignment) .sb-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .sandbox-stage:not(.has-alignment) .sb-card:nth-child(2) {
+      text-align: right;
+      margin-left: var(--space-xl);
+    }
+    .sandbox-stage:not(.has-alignment) .sb-card:nth-child(3) {
+      text-align: center;
+    }
+    .sandbox-stage.has-proximity .sb-meta {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .sandbox-stage:not(.has-proximity) .sb-meta {
+      display: grid;
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* AD4 IFMaker Flyer */
+    .ifmaker-flyer {
+      border: var(--border-thick);
+      background: var(--specimen-ad4-white);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .ifmaker-brand {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .ifmaker-maker {
+      color: var(--specimen-ad4-orange-ink);
+    }
+    .ifmaker-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .ifmaker-pillar-card {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+    }
+    .ifmaker-cta {
+      background: var(--specimen-ad4-orange);
+      color: var(--on-surface);
+      border: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .ifmaker-geo-strip {
+      display: grid;
+      grid-template-columns: 2fr 1fr 2fr;
+      gap: var(--space-xs);
+      height: 14px;
+    }
+    .geo-green { background: var(--specimen-ad4-green); }
+    .geo-red { background: var(--secondary); }
+    .geo-dark { background: var(--primary); }
+
+    /* Fórum 1 Comparative Cards */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .audit-specimen {
+      border: var(--border-thick);
+      background: var(--specimen-ad4-white);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Fórum 2 PicWish Split Comparator */
+    .picwish-stage {
+      position: relative;
+      border: var(--border-thick);
+      background: var(--specimen-ad4-white);
+      min-height: 310px;
+      overflow: hidden;
+    }
+    .picwish-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .picwish-before {
+      background: var(--specimen-room-wall);
+      z-index: 1;
+    }
+    .picwish-after {
+      z-index: 2;
+      clip-path: inset(0 0 0 50%);
+      background-color: var(--specimen-checker-a);
+      background-image:
+        linear-gradient(45deg, var(--specimen-checker-b) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--specimen-checker-b) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--specimen-checker-b) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--specimen-checker-b) 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    .picwish-after.ctx-slide {
+      background-image: none;
+      background-color: var(--tertiary);
+    }
+    .picwish-after.ctx-poster {
+      background-image: none;
+      background-color: var(--primary-container);
+    }
+    .picwish-divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--outline);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .picwish-badge-left,
+    .picwish-badge-right {
+      position: absolute;
+      top: var(--space-sm);
+      z-index: 4;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .picwish-badge-left { left: var(--space-sm); }
+    .picwish-badge-right { right: var(--space-sm); }
+
+    /* Range input Bauhaus styling */
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .range-control {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+
+    /* Fórum 3 Coca-Cola Can Stage */
+    .coke-stage {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .coke-can-frame {
+      border: var(--border-thick);
+      padding: var(--space-md);
+      background: var(--specimen-ad4-white);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Synthesis Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Chart frame */
+    .chart-container {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .capa-grid,
+      .split-layout,
+      .split-layout-reverse,
+      .coke-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .block, .block-yellow, .block-blue {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 0: CAPA DO PORTFÓLIO & ÍNDICE PRINCIPAL                       -->
+    <!-- =================================================================== -->
+    <section id="capa" class="section-shell accent-black" aria-labelledby="capa-titulo">
+      <header>
+        <div class="meta-strip">
+          <span class="tag tag-black">Curso de Sistemas para Internet</span>
+          <span class="tag tag-yellow">Disciplina: Design Gráfico</span>
+          <span class="tag">Camboriú/SC · 2026</span>
+        </div>
+
+        <div class="capa-grid">
+          <div>
+            <h1 id="capa-titulo" class="title">Portfólio de <mark>Design Gráfico</mark></h1>
+            <p class="capa-lede">
+              Compilação interativa das produções autorais de <strong>Aldenize Melo da Silva</strong>, reunindo a capa institucional, quatro Atividades Discursivas (AD1 a AD4) e três análises dos Fóruns de Discussão sobre fundamentos visuais, tipografia, cor e composição.
+            </p>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="label-voice muted">Estrutura</div>
+                <div class="kpi-value">08</div>
+                <div class="muted">Módulos entre Capa, ADs e Fóruns</div>
+              </div>
+              <div class="kpi-card">
+                <div class="label-voice muted">Base Teórica</div>
+                <div class="kpi-value">04</div>
+                <div class="muted">Princípios de Williams (1995)</div>
+              </div>
+              <div class="kpi-card">
+                <div class="label-voice muted">Progresso de Leitura</div>
+                <div class="kpi-value" id="review-counter">0 / 7</div>
+                <div class="muted">Atividades marcadas como revisadas</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="block-yellow" aria-label="Identificação da Capa do Portfólio">
+            <span class="kicker">Capa do Portfólio</span>
+            <h2 class="subhead" style="margin-top: var(--space-sm);">Ficha da Disciplina</h2>
+            <div class="divider" style="margin-block: var(--space-sm);"></div>
+            <dl style="display: grid; gap: var(--space-sm); margin: 0;">
+              <div>
+                <dt class="label-voice">Curso</dt>
+                <dd style="margin: 0; font-weight: 600;">Sistemas para Internet</dd>
+              </div>
+              <div>
+                <dt class="label-voice">Disciplina</dt>
+                <dd style="margin: 0; font-weight: 600;">Design Gráfico</dd>
+              </div>
+              <div>
+                <dt class="label-voice">Autora</dt>
+                <dd style="margin: 0; font-weight: 600;">Aldenize Melo da Silva</dd>
+              </div>
+              <div>
+                <dt class="label-voice">Local e Ano</dt>
+                <dd style="margin: 0; font-weight: 600;">Camboriú/SC · 2026</dd>
+              </div>
+            </dl>
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-blue" onclick="scrollToTarget('indice-principal')">
+                <i data-lucide="compass" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Ir para o Índice
+              </button>
+            </div>
+          </aside>
+        </div>
+      </header>
+
+      <!-- NAVEGAÇÃO / ÍNDICE PRINCIPAL -->
+      <nav id="indice-principal" aria-label="Índice Principal do Portfólio" style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+        <div class="index-controls">
+          <div>
+            <span class="kicker kicker-blue">Navegação Principal</span>
+            <h2 class="subhead" style="margin-top: var(--space-xs);">Índice Geral das Atividades</h2>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Filtrar índice por categoria">
+            <button type="button" class="btn btn-active" data-filter-cat="all" aria-pressed="true" onclick="filterIndex('all', this)">
+              Todas (8)
+            </button>
+            <button type="button" class="btn" data-filter-cat="capa" aria-pressed="false" onclick="filterIndex('capa', this)">
+              Capa
+            </button>
+            <button type="button" class="btn" data-filter-cat="ad" aria-pressed="false" onclick="filterIndex('ad', this)">
+              Atividades Discursivas (AD1–AD4)
+            </button>
+            <button type="button" class="btn" data-filter-cat="forum" aria-pressed="false" onclick="filterIndex('forum', this)">
+              Fóruns (1–3)
+            </button>
+            <button type="button" class="btn btn-blue" onclick="scrollToTarget('sintese')">
+              <i data-lucide="table-2" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Matriz Comparativa
+            </button>
+          </div>
+        </div>
+
+        <div class="index-grid" id="index-cards-grid">
+          <article class="index-card is-featured" data-cat="capa">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="index-num">00</span>
+                <span class="tag tag-black">Institucional</span>
+              </div>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">Capa do Portfólio</h3>
+              <p class="muted" style="margin-top:var(--space-xs);">Identificação acadêmica, apresentação da autora e mapa completo da disciplina.</p>
+            </div>
+            <button type="button" class="btn" onclick="scrollToTarget('capa')">
+              Abrir Seção
+              <i data-lucide="arrow-down" aria-hidden="true" style="width:15px;height:15px;"></i>
+            </button>
+          </article>
+
+          <article class="index-card" data-cat="ad" data-card-id="ad1">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="index-num">01</span>
+                <span class="tag tag-blue">AD1</span>
+              </div>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">Infográfico Anos 1990</h3>
+              <p class="muted" style="margin-top:var(--space-xs);">Peça promocional para designer gráfica com estética retrô, CRT e hierarquia visual.</p>
+            </div>
+            <button type="button" class="btn" onclick="scrollToTarget('ad1')">
+              Explorar AD1
+              <i data-lucide="arrow-down" aria-hidden="true" style="width:15px;height:15px;"></i>
+            </button>
+          </article>
+
+          <article class="index-card" data-cat="ad" data-card-id="ad2">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="index-num">02</span>
+                <span class="tag tag-yellow">AD2</span>
+              </div>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">Mood Board AlfaLeca</h3>
+              <p class="muted" style="margin-top:var(--space-xs);">Painel semântico para software infantil de alfabetização (4 a 8 anos).</p>
+            </div>
+            <button type="button" class="btn" onclick="scrollToTarget('ad2')">
+              Explorar AD2
+              <i data-lucide="arrow-down" aria-hidden="true" style="width:15px;height:15px;"></i>
+            </button>
+          </article>
+
+          <article class="index-card" data-cat="ad" data-card-id="ad3">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="index-num">03</span>
+                <span class="tag tag-blue">AD3</span>
+              </div>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">Pôster dos 4 Princípios</h3>
+              <p class="muted" style="margin-top:var(--space-xs);">Contraste, Repetição, Alinhamento e Proximidade segundo Robin Williams (1995).</p>
+            </div>
+            <button type="button" class="btn" onclick="scrollToTarget('ad3')">
+              Explorar AD3
+              <i data-lucide="arrow-down" aria-hidden="true" style="width:15px;height:15px;"></i>
+            </button>
+          </article>
+
+          <article class="index-card" data-cat="ad" data-card-id="ad4">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="index-num">04</span>
+                <span class="tag tag-black">AD4</span>
+              </div>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">Flyer IFMaker</h3>
+              <p class="muted" style="margin-top:var(--space-xs);">Análise dos 4 princípios, uso de formas/espaços e imagens no laboratório IFMaker.</p>
+            </div>
+            <button type="button" class="btn" onclick="scrollToTarget('ad4')">
+              Explorar AD4
+              <i data-lucide="arrow-down" aria-hidden="true" style="width:15px;height:15px;"></i>
+            </button>
+          </article>
+
+          <article class="index-card" data-cat="forum" data-card-id="forum1">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="index-num">05</span>
+                <span class="tag tag-blue">Fórum 1</span>
+              </div>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">Auditoria dos Princípios</h3>
+              <p class="muted" style="margin-top:var(--space-xs);">Identificação prática dos princípios em peças gráficas e caso crítico de cosméticos.</p>
+            </div>
+            <button type="button" class="btn" onclick="scrollToTarget('forum1')">
+              Explorar Fórum 1
+              <i data-lucide="arrow-down" aria-hidden="true" style="width:15px;height:15px;"></i>
+            </button>
+          </article>
+
+          <article class="index-card" data-cat="forum" data-card-id="forum2">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="index-num">06</span>
+                <span class="tag tag-yellow">Fórum 2</span>
+              </div>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">Recorte com PicWish</h3>
+              <p class="muted" style="margin-top:var(--space-xs);">Remoção automática de fundo fotográfico para limpeza visual e versatilidade.</p>
+            </div>
+            <button type="button" class="btn" onclick="scrollToTarget('forum2')">
+              Explorar Fórum 2
+              <i data-lucide="arrow-down" aria-hidden="true" style="width:15px;height:15px;"></i>
+            </button>
+          </article>
+
+          <article class="index-card" data-cat="forum" data-card-id="forum3">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="index-num">07</span>
+                <span class="tag tag-black">Fórum 3</span>
+              </div>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">Cores na Lata Coca-Cola</h3>
+              <p class="muted" style="margin-top:var(--space-xs);">Composição cromática (vermelho) e acromática (branco) na identidade da marca.</p>
+            </div>
+            <button type="button" class="btn" onclick="scrollToTarget('forum3')">
+              Explorar Fórum 3
+              <i data-lucide="arrow-down" aria-hidden="true" style="width:15px;height:15px;"></i>
+            </button>
+          </article>
+        </div>
+      </nav>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 1: AD1 — INFOGRÁFICO PROMOCIONAL ANOS 1990                    -->
+    <!-- =================================================================== -->
+    <section id="ad1" class="section-shell accent-blue" aria-labelledby="ad1-titulo">
+      <div class="section-header-bar">
+        <div class="section-heading-group">
+          <span class="kicker kicker-blue">AD1 · Atividade de Aprendizagem a Distância 1</span>
+          <h2 id="ad1-titulo" class="section-title">Infográfico promocional inspirado na estética dos anos 1990</h2>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn" data-review-btn="ad1" aria-pressed="false" onclick="toggleReview('ad1', this)">
+            <i data-lucide="check-square" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Marcar como revisada
+          </button>
+          <button type="button" class="btn" onclick="scrollToTarget('indice-principal')">
+            <i data-lucide="arrow-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Índice
+          </button>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-stack">
+          <article class="prose-card">
+            <h3 class="subhead">1. Explicação da atividade</h3>
+            <p style="margin-top: var(--space-xs);">
+              Desenvolvimento de um infográfico promocional para divulgar os serviços de uma designer gráfica, utilizando elementos visuais inspirados na estética da década de 1990. O projeto reúne informações profissionais, serviços oferecidos, contatos e uma chamada para ação, organizados para captar a atenção do público-alvo e demonstrar comunicação visual aplicada a peças publicitárias.
+            </p>
+          </article>
+
+          <article class="prose-card">
+            <h3 class="subhead">2. Justificativa do design</h3>
+            <p style="margin-top: var(--space-xs);">
+              A identidade visual remete aos anos 1990 por meio de cores vibrantes, formas geométricas, tipografias marcantes e do <strong>computador CRT</strong> em destaque. A composição transmite criatividade, dinamismo e profissionalismo, enquanto a hierarquia visual guia o leitor pelas informações prioritárias: nome, profissão, contatos e lista de serviços.
+            </p>
+          </article>
+
+          <div class="block-flat">
+            <div class="label-voice">Inspeção de Hierarquia Visual</div>
+            <p class="muted" style="margin-top: var(--space-xs);" id="ad1-inspector-note">
+              Selecione uma camada ao lado para isolar os níveis de leitura planejados no infográfico.
+            </p>
+          </div>
+        </div>
+
+        <div class="block studio-wrapper" aria-label="Reconstrução interativa do infográfico AD1">
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Camadas do infográfico AD1">
+            <button type="button" class="btn btn-active" data-ad1-mode="all" onclick="setAd1Layer('all', this)">Vista Completa</button>
+            <button type="button" class="btn" data-ad1-mode="l1" onclick="setAd1Layer('l1', this)">Nível 1 · Identidade &amp; CRT</button>
+            <button type="button" class="btn" data-ad1-mode="l2" onclick="setAd1Layer('l2', this)">Nível 2 · Serviços</button>
+            <button type="button" class="btn" data-ad1-mode="l3" onclick="setAd1Layer('l3', this)">Nível 3 · Contatos &amp; CTA</button>
+            <button type="button" class="btn btn-blue" data-ad1-mode="flow" onclick="setAd1Layer('flow', this)">Mapa de Leitura</button>
+          </div>
+
+          <div class="ad1-canvas" id="ad1-canvas">
+            <!-- Nível 1: Nome, Profissão e Computador CRT -->
+            <div class="ad1-header-band" id="ad1-zone-1">
+              <div style="flex: 1 1 220px;">
+                <span class="reading-step is-hidden" data-flow-step>1º OLHAR · IDENTIDADE</span>
+                <div class="label-voice">Estética 90s · Comunicação Visual</div>
+                <h3 style="font-size: 1.5rem; margin-top: var(--space-xs);">Aldenize Silva</h3>
+                <p style="font-weight: 600;">Designer Gráfica &amp; Peças Publicitárias</p>
+              </div>
+              <!-- Computador CRT em SVG usando exclusivamente tokens -->
+              <svg width="136" height="106" viewBox="0 0 136 106" aria-hidden="true">
+                <rect x="8" y="6" width="104" height="76" fill="var(--specimen-90s-crt)" stroke="var(--outline)" stroke-width="3"/>
+                <rect x="18" y="15" width="84" height="52" fill="var(--specimen-90s-screen)" stroke="var(--outline)" stroke-width="2.5"/>
+                <!-- Formas geométricas 90s na tela CRT -->
+                <circle cx="40" cy="40" r="12" fill="var(--specimen-90s-yellow)" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="62,53 76,25 90,53" fill="var(--specimen-90s-magenta)" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="36" y="82" width="48" height="8" fill="var(--specimen-90s-crt)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="20" y="90" width="80" height="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle cx="122" cy="20" r="7" fill="var(--specimen-90s-yellow)" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="116" y="42" width="14" height="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="ad1-body-grid">
+              <!-- Nível 2: Lista de Serviços -->
+              <div class="ad1-panel" id="ad1-zone-2">
+                <span class="reading-step is-hidden" data-flow-step>2º OLHAR · SERVIÇOS</span>
+                <div class="label-voice">Serviços Oferecidos</div>
+                <ul style="margin-top: var(--space-sm); font-size: 0.95rem;">
+                  <li>Identidade visual e logotipos</li>
+                  <li>Infográficos e pôsteres</li>
+                  <li>Peças publicitárias digitais</li>
+                  <li>Diagramação editorial</li>
+                </ul>
+              </div>
+
+              <!-- Nível 3: Contatos e Chamada para Ação -->
+              <div class="ad1-cta-band" id="ad1-zone-3">
+                <span class="reading-step is-hidden" data-flow-step>3º OLHAR · CONTATO &amp; CTA</span>
+                <div class="label-voice" style="color: var(--on-primary);">Chamada para Ação</div>
+                <h4 class="subhead" style="margin-top: var(--space-xs);">Vamos criar seu projeto visual?</h4>
+                <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+                  Canais diretos de atendimento, portfólio e orçamento personalizado.
+                </p>
+                <div style="margin-top: var(--space-sm); display: inline-block; background: var(--specimen-90s-yellow); color: var(--on-surface); border: var(--border-medium); padding: var(--space-xs) var(--space-sm); font-family: var(--font-label); font-weight: 700; font-size: var(--label-size);">
+                  ENTRE EM CONTATO AGORA
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 2: AD2 — PAINEL SEMÂNTICO (MOOD BOARD) ALFALECA               -->
+    <!-- =================================================================== -->
+    <section id="ad2" class="section-shell accent-yellow" aria-labelledby="ad2-titulo">
+      <div class="section-header-bar">
+        <div class="section-heading-group">
+          <span class="kicker">AD2 · Atividade de Aprendizagem a Distância 2</span>
+          <h2 id="ad2-titulo" class="section-title">Painel semântico (mood board) para a marca AlfaLeca</h2>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn" data-review-btn="ad2" aria-pressed="false" onclick="toggleReview('ad2', this)">
+            <i data-lucide="check-square" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Marcar como revisada
+          </button>
+          <button type="button" class="btn" onclick="scrollToTarget('indice-principal')">
+            <i data-lucide="arrow-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Índice
+          </button>
+        </div>
+      </div>
+
+      <div class="split-layout-reverse">
+        <div class="block studio-wrapper" aria-label="Explorador interativo do Mood Board AlfaLeca">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);">
+            <div>
+              <span class="tag tag-yellow">Software Infantil · 4 a 8 Anos</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">Mood Board Semântico — AlfaLeca</h3>
+            </div>
+            <button type="button" class="btn btn-active" data-mood-btn="all" onclick="selectMoodConcept('all', this)">Mostrar Tudo</button>
+          </div>
+
+          <!-- Botões de Palavras-Chave e Paleta -->
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Atributos da marca AlfaLeca">
+            <button type="button" class="btn" data-mood-btn="energia" onclick="selectMoodConcept('energia', this)">Laranja · Energia</button>
+            <button type="button" class="btn" data-mood-btn="descoberta" onclick="selectMoodConcept('descoberta', this)">Verde · Descoberta</button>
+            <button type="button" class="btn" data-mood-btn="criatividade" onclick="selectMoodConcept('criatividade', this)">Amarelo · Criatividade</button>
+            <button type="button" class="btn" data-mood-btn="acolhimento" onclick="selectMoodConcept('acolhimento', this)">Bege · Acolhimento</button>
+          </div>
+
+          <div class="moodboard-grid" id="ad2-mood-grid">
+            <div class="mood-tile tile-orange" data-mood-tile="energia">
+              <div class="label-voice">Palavra-chave: Brincadeira</div>
+              <svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true">
+                <rect x="4" y="14" width="24" height="24" fill="var(--specimen-ad4-white)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="16" y="31" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">A</text>
+                <rect x="34" y="6" width="24" height="24" fill="var(--specimen-ad2-yellow)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="46" y="23" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">B</text>
+              </svg>
+              <p style="font-size:0.9rem;font-weight:600;">Aprendizagem lúdica por blocos e jogos</p>
+            </div>
+
+            <div class="mood-tile tile-green" data-mood-tile="descoberta">
+              <div class="label-voice">Palavra-chave: Descoberta</div>
+              <svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true">
+                <circle cx="24" cy="22" r="14" fill="var(--specimen-ad4-white)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="34" y1="32" x2="50" y2="44" stroke="var(--outline)" stroke-width="4"/>
+              </svg>
+              <p style="font-size:0.9rem;font-weight:600;">Curiosidade ativa e exploração guiada</p>
+            </div>
+
+            <div class="mood-tile tile-yellow" data-mood-tile="criatividade">
+              <div class="label-voice">Palavra-chave: Alfabetização</div>
+              <svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true">
+                <path d="M8 38 L8 12 L32 18 L32 42 Z" fill="var(--specimen-ad4-white)" stroke="var(--outline)" stroke-width="2.5"/>
+                <path d="M56 38 L56 12 L32 18 L32 42 Z" fill="var(--specimen-ad2-beige)" stroke="var(--outline)" stroke-width="2.5"/>
+              </svg>
+              <p style="font-size:0.9rem;font-weight:600;">Ilustrações infantis expressivas e suaves</p>
+            </div>
+
+            <div class="mood-tile tile-beige" data-mood-tile="acolhimento">
+              <div class="label-voice">Palavra-chave: Acolhimento</div>
+              <svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true">
+                <circle cx="22" cy="24" r="13" fill="var(--specimen-ad2-orange)" stroke="var(--outline)" stroke-width="2.5"/>
+                <circle cx="40" cy="24" r="13" fill="var(--specimen-ad2-green)" stroke="var(--outline)" stroke-width="2.5"/>
+              </svg>
+              <p style="font-size:0.9rem;font-weight:600;">Tranquilidade, vínculo afetivo e confiança</p>
+            </div>
+          </div>
+
+          <div class="block-flat" style="margin-top: var(--space-md);" id="ad2-semantic-readout">
+            <div class="label-voice">Leitura Semântica Selecionada</div>
+            <p style="margin-top: var(--space-xs);">
+              Paleta completa em laranja, verde, amarelo e bege: sintetiza energia, criatividade, acolhimento e tranquilidade para crianças em fase de alfabetização (4 a 8 anos).
+            </p>
+          </div>
+        </div>
+
+        <div class="prose-stack">
+          <article class="prose-card">
+            <h3 class="subhead">1. Explicação da atividade</h3>
+            <p style="margin-top: var(--space-xs);">
+              Construção de um painel semântico (mood board) para a marca fictícia <strong>AlfaLeca</strong>, um software de alfabetização voltado para crianças de 4 a 8 anos. A partir da definição de público-alvo, proposta e valores, foram reunidas referências visuais de alfabetização, brincadeira, descoberta, acolhimento e curiosidade para orientar decisões futuras de identidade visual.
+            </p>
+          </article>
+
+          <article class="prose-card">
+            <h3 class="subhead">2. Justificativa do design</h3>
+            <p style="margin-top: var(--space-xs);">
+              O painel prioriza uma experiência amigável, educativa e lúdica, com ilustrações de traços suaves e expressivos. A paleta de cores — <strong>laranja, verde, amarelo e bege</strong> — foi escolhida para transmitir energia, criatividade, acolhimento e tranquilidade, reforçada pelas palavras-chave “alfabetização”, “acolhimento”, “curiosidade”, “descoberta” e “brincadeira”.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 3: AD3 — PÔSTER DOS 4 PRINCÍPIOS DE WILLIAMS (1995)           -->
+    <!-- =================================================================== -->
+    <section id="ad3" class="section-shell accent-red" aria-labelledby="ad3-titulo">
+      <div class="section-header-bar">
+        <div class="section-heading-group">
+          <span class="kicker">AD3 · Atividade de Aprendizagem a Distância 3</span>
+          <h2 id="ad3-titulo" class="section-title">Pôster sobre os quatro princípios básicos do Design Gráfico</h2>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn" data-review-btn="ad3" aria-pressed="false" onclick="toggleReview('ad3', this)">
+            <i data-lucide="check-square" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Marcar como revisada
+          </button>
+          <button type="button" class="btn" onclick="scrollToTarget('indice-principal')">
+            <i data-lucide="arrow-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Índice
+          </button>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <!-- Pôster Reconstruído + Justificativa -->
+        <div class="prose-stack">
+          <div class="block">
+            <div class="label-voice" style="margin-bottom: var(--space-sm);">Reconstrução Esquemática do Pôster AD3</div>
+            <div class="ad3-poster">
+              <div>
+                <div style="font-family:var(--font-headline);font-weight:700;font-size:1.75rem;line-height:1;">Designer Gráfico</div>
+                <p style="font-size:0.9rem;margin-top:var(--space-xs);font-weight:600;">
+                  Segundo Williams (1995, p. 14), em seu livro “Design para quem não é designer”, existem quatro princípios básicos no design gráfico:
+                </p>
+              </div>
+              <div class="ad3-poster-rose">
+                <strong>1. Contraste:</strong> diferencia os elementos por meio de cores, tamanhos e formas, dando destaque às informações.
+              </div>
+              <div class="ad3-poster-blue">
+                <strong>2. Repetição:</strong> utiliza elementos visuais semelhantes para manter a identidade e a padronização do material.
+              </div>
+              <div class="ad3-poster-rose">
+                <strong>3. Alinhamento:</strong> organiza textos e imagens de maneira ordenada, proporcionando equilíbrio visual.
+              </div>
+              <div class="ad3-poster-blue">
+                <strong>4. Proximidade:</strong> aproxima informações relacionadas para facilitar a leitura e a compreensão.
+              </div>
+              <div style="border-top: var(--border-medium); padding-top: var(--space-xs); font-weight: 700; font-size: 0.92rem;">
+                “Os princípios do designer gráfico são fundamentais para criar designs eficazes e atraentes.”
+              </div>
+            </div>
+          </div>
+
+          <article class="prose-card">
+            <h3 class="subhead">Justificativa do design do pôster</h3>
+            <p style="margin-top: var(--space-xs);">
+              A combinação de <strong>azul-claro e rosa</strong> cria uma composição moderna, agradável e contrastante, enquanto o texto em <strong>cor preta</strong> assegura leitura nítida. O título grande e em negrito atrai o olhar, os blocos repetem cores e formatos para padronizar o conjunto, o alinhamento ordena o fluxo visual e a proximidade agrupa conceitos relacionados junto a uma ilustração criativa de construção visual.
+            </p>
+          </article>
+        </div>
+
+        <!-- Laboratório Interativo dos 4 Princípios -->
+        <div class="block" aria-label="Laboratório interativo dos quatro princípios de Williams">
+          <span class="kicker kicker-blue">Laboratório Interativo</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Teste cada princípio ao vivo</h3>
+          <p class="muted" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+            Ative ou desative os quatro princípios de Robin Williams (1995) para observar o impacto imediato na organização, legibilidade e unidade de uma peça gráfica.
+          </p>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Alternar princípios de design">
+            <button type="button" class="btn btn-active" id="sb-btn-contrast" aria-pressed="true" onclick="toggleSandboxPrinciple('contrast', this)">1. Contraste</button>
+            <button type="button" class="btn btn-active" id="sb-btn-repetition" aria-pressed="true" onclick="toggleSandboxPrinciple('repetition', this)">2. Repetição</button>
+            <button type="button" class="btn btn-active" id="sb-btn-alignment" aria-pressed="true" onclick="toggleSandboxPrinciple('alignment', this)">3. Alinhamento</button>
+            <button type="button" class="btn btn-active" id="sb-btn-proximity" aria-pressed="true" onclick="toggleSandboxPrinciple('proximity', this)">4. Proximidade</button>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="setAllSandbox(true)">Aplicar Todos (4/4)</button>
+            <button type="button" class="btn" onclick="setAllSandbox(false)">Remover Todos (0/4)</button>
+          </div>
+
+          <div class="sandbox-stage has-contrast has-repetition has-alignment has-proximity" id="ad3-sandbox">
+            <div class="sb-header">
+              <h4>Mostra Acadêmica de Design Gráfico</h4>
+              <div style="font-size: 0.85rem;">Unidade curricular · Sistemas para Internet</div>
+            </div>
+
+            <div class="sb-grid">
+              <div class="sb-card">
+                <span class="sb-badge">BLOCO A</span>
+                <div class="sb-meta">
+                  <strong>Tipografia &amp; Escala</strong>
+                  <span>Hierarquia clara entre títulos e texto corrido.</span>
+                </div>
+              </div>
+              <div class="sb-card">
+                <span class="sb-badge">BLOCO B</span>
+                <div class="sb-meta">
+                  <strong>Cor &amp; Padrão</strong>
+                  <span>Repetição coerente de molduras e rótulos.</span>
+                </div>
+              </div>
+              <div class="sb-card">
+                <span class="sb-badge">BLOCO C</span>
+                <div class="sb-meta">
+                  <strong>Alinhamento</strong>
+                  <span>Eixo visual contínuo que ordena os blocos.</span>
+                </div>
+              </div>
+              <div class="sb-card">
+                <span class="sb-badge">BLOCO D</span>
+                <div class="sb-meta">
+                  <strong>Proximidade</strong>
+                  <span>Título e descrição agrupados como unidade.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="block-flat" style="margin-top: var(--space-md);" id="ad3-sandbox-status">
+            <div class="label-voice">Diagnóstico do Specimen</div>
+            <p style="margin-top: var(--space-xs);">4 de 4 princípios ativos: contraste de cabeçalho, repetição de molduras rosas, alinhamento em grade dupla e proximidade entre rótulo e descrição.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 4: AD4 — FLYER IFMAKER                                        -->
+    <!-- =================================================================== -->
+    <section id="ad4" class="section-shell accent-black" aria-labelledby="ad4-titulo">
+      <div class="section-header-bar">
+        <div class="section-heading-group">
+          <span class="kicker kicker-yellow">AD4 · Atividade de Aprendizagem a Distância 4</span>
+          <h2 id="ad4-titulo" class="section-title">Flyer IFMaker: justificativa de princípios, formas e imagens</h2>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn" data-review-btn="ad4" aria-pressed="false" onclick="toggleReview('ad4', this)">
+            <i data-lucide="check-square" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Marcar como revisada
+          </button>
+          <button type="button" class="btn" onclick="scrollToTarget('indice-principal')">
+            <i data-lucide="arrow-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Índice
+          </button>
+        </div>
+      </div>
+
+      <div class="split-layout-reverse">
+        <!-- Flyer Interativo -->
+        <div class="block">
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Inspecionar os 6 fundamentos do flyer IFMaker">
+            <button type="button" class="btn btn-active" data-ad4-lens="all" onclick="setAd4Lens('all', this)">Visão Geral</button>
+            <button type="button" class="btn" data-ad4-lens="1" onclick="setAd4Lens('1', this)">1. Proximidade</button>
+            <button type="button" class="btn" data-ad4-lens="2" onclick="setAd4Lens('2', this)">2. Alinhamento</button>
+            <button type="button" class="btn" data-ad4-lens="3" onclick="setAd4Lens('3', this)">3. Repetição</button>
+            <button type="button" class="btn" data-ad4-lens="4" onclick="setAd4Lens('4', this)">4. Contraste</button>
+            <button type="button" class="btn" data-ad4-lens="5" onclick="setAd4Lens('5', this)">5. Formas/Espaços</button>
+            <button type="button" class="btn" data-ad4-lens="6" onclick="setAd4Lens('6', this)">6. Imagens</button>
+          </div>
+
+          <div class="ifmaker-flyer" id="ifmaker-flyer">
+            <!-- Topo: Marca e Nuvem de Palavras -->
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--space-md);" id="ad4-zone-header">
+              <div style="flex:1 1 240px;">
+                <div class="ifmaker-brand" id="ad4-zone-contrast-brand">IF<span class="ifmaker-maker">Maker</span></div>
+                <p style="font-weight:700;margin-top:var(--space-xs);">IFMaker: inovação que se faz fazendo</p>
+                <p style="font-size:0.92rem;margin-top:var(--space-xs);">
+                  Um laboratório para criar, experimentar e transformar ideias em soluções reais. Espaço de prototipagem, inovação e aprendizagem baseada em projetos, aberto à nossa comunidade acadêmica.
+                </p>
+              </div>
+              <div style="flex:1 1 180px;border:var(--border-medium);padding:var(--space-sm);background:var(--surface-container-low);" id="ad4-zone-words">
+                <div class="label-voice">Nuvem Conceitual</div>
+                <p style="font-family:var(--font-headline);font-weight:700;font-size:0.85rem;line-height:1.4;margin-top:var(--space-xs);">
+                  IDEIAS · PROTÓTIPOS · PESSOAS · SOLUÇÕES PARA UMA SOCIEDADE MELHOR · SONHAR · PLANEJAR · PROTOTIPAR · APRENDER · COMPARTILHAR
+                </p>
+              </div>
+            </div>
+
+            <!-- Centro: Ilustração dos 3 estudantes em protótipo -->
+            <div id="ad4-zone-photo" style="border:var(--border-medium);background:var(--surface-container);padding:var(--space-sm);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-md);">
+              <svg width="150" height="86" viewBox="0 0 150 86" aria-hidden="true">
+                <rect x="2" y="2" width="146" height="82" fill="var(--specimen-ad4-white)" stroke="var(--outline)" stroke-width="2.5"/>
+                <!-- Mesa e protótipo -->
+                <rect x="25" y="54" width="100" height="10" fill="var(--specimen-ad4-orange)" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="62" y="38" width="26" height="16" fill="var(--specimen-ad4-green)" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Três estudantes -->
+                <circle cx="38" cy="28" r="10" fill="var(--primary)" />
+                <circle cx="75" cy="22" r="10" fill="var(--tertiary)" />
+                <circle cx="112" cy="28" r="10" fill="var(--specimen-ad4-orange-ink)" />
+              </svg>
+              <div style="flex:1 1 200px;">
+                <div class="label-voice">Fotografia &amp; Ação Prática</div>
+                <p style="font-size:0.9rem;margin-top:var(--space-xs);">
+                  Três estudantes trabalhando juntos em um protótipo — demonstrando trabalho em equipe, experimentação e soluções reais.
+                </p>
+              </div>
+            </div>
+
+            <!-- Base: 3 Grupos (Proximidade + Ícones) -->
+            <div class="ifmaker-pillars" id="ad4-zone-pillars">
+              <div class="ifmaker-pillar-card">
+                <div style="display:flex;align-items:center;gap:var(--space-xs);">
+                  <i data-lucide="users" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  <span class="label-voice">Apoia</span>
+                </div>
+                <strong style="display:block;margin-top:var(--space-xs);font-size:0.9rem;">Professores e Técnicos</strong>
+                <p style="font-size:0.85rem;margin-top:var(--space-xs);">No planejamento de ações de aprendizagem prática.</p>
+              </div>
+
+              <div class="ifmaker-pillar-card">
+                <div style="display:flex;align-items:center;gap:var(--space-xs);">
+                  <i data-lucide="graduation-cap" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  <span class="label-voice">Estimula</span>
+                </div>
+                <strong style="display:block;margin-top:var(--space-xs);font-size:0.9rem;">Estudantes como Protagonistas</strong>
+                <p style="font-size:0.85rem;margin-top:var(--space-xs);">Para desenvolverem soluções com impacto na sociedade.</p>
+              </div>
+
+              <div class="ifmaker-pillar-card">
+                <div style="display:flex;align-items:center;gap:var(--space-xs);">
+                  <i data-lucide="globe" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  <span class="label-voice">Conecta</span>
+                </div>
+                <strong style="display:block;margin-top:var(--space-xs);font-size:0.9rem;">Conhecimento e Realidade</strong>
+                <p style="font-size:0.85rem;margin-top:var(--space-xs);">Com foco nas demandas da comunidade e em um futuro mais sustentável.</p>
+              </div>
+            </div>
+
+            <!-- Faixa de Convite + Formas Geométricas -->
+            <div class="ifmaker-cta" id="ad4-zone-cta">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <div>
+                  <strong style="font-size:1rem;">Venha conhecer e faça parte!</strong>
+                  <div style="font-size:0.9rem;">Aprender, criar e transformar juntos.</div>
+                </div>
+                <span class="tag tag-black">MAIS IDEIAS · MAIS PESSOAS · MAIS IMPACTO</span>
+              </div>
+            </div>
+
+            <div class="ifmaker-geo-strip" id="ad4-zone-shapes" aria-hidden="true">
+              <div class="geo-green"></div>
+              <div class="geo-red"></div>
+              <div class="geo-dark"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna de Justificativa Dinâmica -->
+        <div class="prose-stack">
+          <article class="block-yellow" id="ad4-lens-detail">
+            <span class="kicker">Fundamento Selecionado</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);" id="ad4-lens-title">Visão Integrada dos 6 Elementos</h3>
+            <p style="margin-top: var(--space-xs);" id="ad4-lens-text">
+              O uso dos elementos básicos do design no flyer do IFMaker organiza as informações, destaca as mensagens principais e divulga visualmente a proposta do laboratório. Selecione qualquer um dos seis botões acima para destacar a zona correspondente no flyer.
+            </p>
+          </article>
+
+          <article class="prose-card">
+            <h3 class="subhead">Resumo dos 6 pilares justificados na AD4</h3>
+            <ol style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              <li><strong>Proximidade:</strong> reúne textos e ícones inferiores em três grupos (apoio, estímulo e conexão).</li>
+              <li><strong>Alinhamento:</strong> ordena títulos, textos e imagens, evitando sensação de dispersão.</li>
+              <li><strong>Repetição:</strong> mantém unidade visual com laranja, verde, preto e branco e formas padronizadas.</li>
+              <li><strong>Contraste:</strong> destaca “Maker” e a faixa “Venha conhecer e faça parte!” em laranja contra o fundo branco.</li>
+              <li><strong>Formas e espaços:</strong> faixas geométricas verdes e vermelhas organizam a base enquanto o espaço em branco evita excesso visual.</li>
+              <li><strong>Utilização de imagens:</strong> fotografia de três estudantes prototipando somada aos ícones de pessoas, capelo e globo.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 5: FÓRUM 1 — AUDITORIA DOS 4 PRINCÍPIOS                       -->
+    <!-- =================================================================== -->
+    <section id="forum1" class="section-shell accent-blue" aria-labelledby="forum1-titulo">
+      <div class="section-header-bar">
+        <div class="section-heading-group">
+          <span class="kicker kicker-blue">Fórum 1 · Atividade Fórum de Discussão 1</span>
+          <h2 id="forum1-titulo" class="section-title">Auditoria crítica dos quatro princípios em peças gráficas</h2>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn" data-review-btn="forum1" aria-pressed="false" onclick="toggleReview('forum1', this)">
+            <i data-lucide="check-square" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Marcar como revisada
+          </button>
+          <button type="button" class="btn" onclick="scrollToTarget('indice-principal')">
+            <i data-lucide="arrow-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Índice
+          </button>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-stack">
+          <article class="prose-card">
+            <h3 class="subhead">1. Explicação da atividade</h3>
+            <p style="margin-top: var(--space-xs);">
+              Análise comparativa de imagens selecionadas para verificar a presença dos quatro princípios fundamentais do Design Gráfico: proximidade, alinhamento, repetição e contraste. Segundo a percepção registrada pela autora, enquanto os exemplos gerais contemplam todos os quatro princípios, <strong>a última peça (sobre cosméticos)</strong> apresenta apenas <strong>proximidade e alinhamento</strong>.
+            </p>
+          </article>
+
+          <article class="prose-card">
+            <h3 class="subhead">2. Justificativa</h3>
+            <p style="margin-top: var(--space-xs);">
+              A seleção das imagens teve como objetivo demonstrar, na prática, como os quatro princípios operam em peças reais — e evidenciar como a ausência de repetição e contraste reduz o destaque visual e a padronização de identidade em um anúncio de cosméticos.
+            </p>
+          </article>
+        </div>
+
+        <div class="block" aria-label="Comparativo interativo do Fórum 1">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);">
+            <h3 class="subhead">Comparação: Peça Completa vs. Caso Cosméticos</h3>
+            <button type="button" class="btn btn-primary" id="f1-fix-btn" aria-pressed="false" onclick="toggleCosmeticsFix(this)">
+              Simular Repetição + Contraste nos Cosméticos
+            </button>
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-specimen">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="label-voice">Exemplos Gerais</span>
+                <span class="tag tag-positive">4 / 4 Princípios</span>
+              </div>
+              <div style="background:var(--primary);color:var(--on-primary);padding:var(--space-sm);">
+                <strong style="font-family:var(--font-headline);">Coleção Editorial</strong>
+              </div>
+              <div style="display:grid;gap:var(--space-xs);border-left:4px solid var(--tertiary);padding-left:var(--space-sm);">
+                <span><strong>Proximidade:</strong> grupos definidos</span>
+                <span><strong>Alinhamento:</strong> eixo esquerdo firme</span>
+                <span><strong>Repetição:</strong> barra lateral contínua</span>
+                <span><strong>Contraste:</strong> título invertido em destaque</span>
+              </div>
+            </div>
+
+            <div class="audit-specimen" id="f1-cosmetics-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="label-voice">Peça de Cosméticos</span>
+                <span class="tag tag-yellow" id="f1-cosmetics-badge">2 / 4 (Original)</span>
+              </div>
+              <div id="f1-cosmetics-title" style="padding:var(--space-xs) 0;">
+                <span style="font-size:1rem;color:var(--on-surface-variant);">Linha Botânica · Cuidados Diários</span>
+              </div>
+              <div id="f1-cosmetics-body" style="display:grid;gap:var(--space-xs);padding-left:var(--space-sm);border-left:1px solid var(--outline-variant);">
+                <span id="f1-p1"><strong>Proximidade ✓:</strong> itens agrupados por produto</span>
+                <span id="f1-p2"><strong>Alinhamento ✓:</strong> margem esquerda alinhada</span>
+                <span id="f1-p3" class="muted"><strong>Repetição ✗:</strong> sem padrão visual recorrente</span>
+                <span id="f1-p4" class="muted"><strong>Contraste ✗:</strong> baixa diferenciação de peso e cor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 6: FÓRUM 2 — REMOÇÃO DE FUNDO COM PICWISH                      -->
+    <!-- =================================================================== -->
+    <section id="forum2" class="section-shell accent-yellow" aria-labelledby="forum2-titulo">
+      <div class="section-header-bar">
+        <div class="section-heading-group">
+          <span class="kicker">Fórum 2 · Atividade Fórum de Discussão 2</span>
+          <h2 id="forum2-titulo" class="section-title">Remoção automática de fundo fotográfico com PicWish</h2>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn" data-review-btn="forum2" aria-pressed="false" onclick="toggleReview('forum2', this)">
+            <i data-lucide="check-square" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Marcar como revisada
+          </button>
+          <button type="button" class="btn" onclick="scrollToTarget('indice-principal')">
+            <i data-lucide="arrow-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Índice
+          </button>
+        </div>
+      </div>
+
+      <div class="split-layout-reverse">
+        <div class="block" aria-label="Comparador interativo Antes e Depois do PicWish">
+          <div class="input-group" style="margin-bottom: var(--space-md);">
+            <label for="picwish-slider" class="label-voice">
+              Comparador Antes / Depois (Arraste a divisória: <span id="picwish-pct">50%</span>)
+            </label>
+            <input type="range" id="picwish-slider" class="range-control" min="0" max="100" value="50" oninput="updatePicwishSplit(this.value)">
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Testar aplicação do recorte em diferentes fundos">
+            <button type="button" class="btn btn-active" data-pw-ctx="checker" onclick="setPicwishContext('checker', this)">Fundo Transparente</button>
+            <button type="button" class="btn" data-pw-ctx="slide" onclick="setPicwishContext('slide', this)">Apresentação (Azul)</button>
+            <button type="button" class="btn" data-pw-ctx="poster" onclick="setPicwishContext('poster', this)">Peça Gráfica (Amarelo)</button>
+          </div>
+
+          <div class="picwish-stage" id="picwish-stage">
+            <span class="picwish-badge-left">Antes · Ambiente Original</span>
+            <span class="picwish-badge-right">Depois · Recorte PicWish</span>
+
+            <!-- Camada Antes (com distrações do ambiente) -->
+            <div class="picwish-layer picwish-before">
+              <svg width="260" height="240" viewBox="0 0 260 240" aria-hidden="true">
+                <!-- Ambiente distrativo: janela e estante -->
+                <rect x="14" y="20" width="76" height="96" fill="var(--specimen-ad3-blue)" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="52" y1="20" x2="52" y2="116" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="14" y1="68" x2="90" y2="68" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="172" y="34" width="74" height="14" fill="var(--specimen-room-shelf)" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="184" y="14" width="18" height="20" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="208" y="18" width="22" height="16" fill="var(--specimen-ad2-green)" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Retrato da autora -->
+                <path d="M90 120 C90 70, 170 70, 170 120 L176 238 L84 238 Z" fill="var(--specimen-hair)"/>
+                <circle cx="130" cy="108" r="32" fill="var(--specimen-skin)" stroke="var(--outline)" stroke-width="2.5"/>
+                <path d="M98 105 C100 72, 160 72, 162 105 C148 92, 112 92, 98 105 Z" fill="var(--specimen-hair)"/>
+                <path d="M78 238 C82 170, 178 170, 182 238 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <!-- Camada Depois (fundo removido) -->
+            <div class="picwish-layer picwish-after" id="picwish-after">
+              <svg width="260" height="240" viewBox="0 0 260 240" aria-hidden="true">
+                <!-- Apenas a pessoa isolada, zero distrações -->
+                <path d="M90 120 C90 70, 170 70, 170 120 L176 238 L84 238 Z" fill="var(--specimen-hair)"/>
+                <circle cx="130" cy="108" r="32" fill="var(--specimen-skin)" stroke="var(--outline)" stroke-width="2.5"/>
+                <path d="M98 105 C100 72, 160 72, 162 105 C148 92, 112 92, 98 105 Z" fill="var(--specimen-hair)"/>
+                <path d="M78 238 C82 170, 178 170, 182 238 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <div class="picwish-divider-line" id="picwish-divider"></div>
+          </div>
+        </div>
+
+        <div class="prose-stack">
+          <article class="prose-card">
+            <h3 class="subhead">1. Explicação da atividade</h3>
+            <p style="margin-top: var(--space-xs);">
+              Seleção de uma fotografia da própria autora e processamento na ferramenta online <strong>PicWish</strong>, que identificou automaticamente a pessoa fotografada e removeu o fundo original, gerando uma imagem final com fundo transparente.
+            </p>
+          </article>
+
+          <article class="prose-card">
+            <h3 class="subhead">2. Justificativa do design</h3>
+            <p style="margin-top: var(--space-xs);">
+              A edição teve como objetivo destacar a pessoa como elemento principal da composição, eliminando elementos do ambiente que poderiam causar distração. A remoção do fundo garante aparência limpa, organizada e profissional, viabilizando a aplicação versátil em diferentes materiais gráficos e apresentações.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 7: FÓRUM 3 — PSICOLOGIA DAS CORES NA COCA-COLA                -->
+    <!-- =================================================================== -->
+    <section id="forum3" class="section-shell accent-red" aria-labelledby="forum3-titulo">
+      <div class="section-header-bar">
+        <div class="section-heading-group">
+          <span class="kicker">Fórum 3 · Atividade de Fórum de Discussão 3</span>
+          <h2 id="forum3-titulo" class="section-title">Cores cromáticas e acromáticas na embalagem da Coca-Cola</h2>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn" data-review-btn="forum3" aria-pressed="false" onclick="toggleReview('forum3', this)">
+            <i data-lucide="check-square" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Marcar como revisada
+          </button>
+          <button type="button" class="btn" onclick="scrollToTarget('indice-principal')">
+            <i data-lucide="arrow-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Índice
+          </button>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-stack">
+          <article class="prose-card">
+            <h3 class="subhead">1. Explicação da atividade</h3>
+            <p style="margin-top: var(--space-xs);">
+              Análise da lata de refrigerante <strong>Coca-Cola</strong> e do uso estratégico do <strong>vermelho e do branco</strong> tanto na embalagem quanto na marca. O <strong>vermelho</strong> (cor cromática quente de forte impacto visual) comunica energia e emoção; o <strong>branco</strong> (cor acromática) gera contraste, equilíbrio, simplicidade e clareza.
+            </p>
+          </article>
+
+          <article class="prose-card">
+            <h3 class="subhead">2. Justificativa</h3>
+            <p style="margin-top: var(--space-xs);">
+              A escolha evidencia como as cores constroem identidade visual, fixam a marca na memória do consumidor e transmitem uma mensagem de marketing imediata — energia, felicidade, simplicidade e reconhecimento — diferenciando o produto no ponto de venda.
+            </p>
+          </article>
+        </div>
+
+        <div class="block" aria-label="Analisador cromático da lata Coca-Cola">
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Modo de análise cromática">
+            <button type="button" class="btn btn-active" data-coke-mode="full" onclick="setCokeMode('full', this)">Composição Completa</button>
+            <button type="button" class="btn" data-coke-mode="red" onclick="setCokeMode('red', this)">Isolar Vermelho (Cromática)</button>
+            <button type="button" class="btn" data-coke-mode="white" onclick="setCokeMode('white', this)">Isolar Branco (Acromática)</button>
+          </div>
+
+          <div class="coke-stage">
+            <div class="coke-can-frame">
+              <svg width="150" height="230" viewBox="0 0 150 230" aria-hidden="true">
+                <!-- Tampa metálica -->
+                <path d="M32 24 L118 24 L126 36 L24 36 Z" fill="var(--specimen-f3-silver)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Corpo da lata -->
+                <rect id="coke-can-body" x="24" y="36" width="102" height="162" fill="var(--specimen-f3-red)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Onda e tipografia da marca -->
+                <path id="coke-can-wave" d="M24 146 Q62 128 96 144 T126 138" fill="none" stroke="var(--specimen-f3-white)" stroke-width="5"/>
+                <text id="coke-can-wordmark" x="75" y="114" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="var(--specimen-f3-white)">Coca-Cola</text>
+                <!-- Base metálica -->
+                <path d="M24 198 L126 198 L118 210 L32 210 Z" fill="var(--specimen-f3-silver)" stroke="var(--outline)" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <div style="display:grid;gap:var(--space-sm);" id="coke-analysis-panel">
+              <span class="tag tag-black" id="coke-tag">Cromática + Acromática</span>
+              <h3 class="subhead" id="coke-heading">Equilíbrio entre impacto emocional e clareza visual</h3>
+              <p id="coke-desc">
+                A união do vermelho quente com a tipografia branca cria contraste máximo na gôndola e transmite energia, felicidade, simplicidade e reconhecimento instantâneo.
+              </p>
+              <div class="block-flat">
+                <div class="label-voice">Atributos Comunicados</div>
+                <div class="btn-row" style="margin-top:var(--space-xs);" id="coke-attrs">
+                  <span class="tag">Energia</span>
+                  <span class="tag">Felicidade</span>
+                  <span class="tag">Simplicidade</span>
+                  <span class="tag">Reconhecimento</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 8: SÍNTESE COMPARATIVA DO PORTFÓLIO                           -->
+    <!-- =================================================================== -->
+    <section id="sintese" class="section-shell accent-black" aria-labelledby="sintese-titulo">
+      <div class="section-header-bar">
+        <div class="section-heading-group">
+          <span class="kicker">Síntese Integrada · Visão Geral do Curso</span>
+          <h2 id="sintese-titulo" class="section-title">Matriz comparativa de princípios e recursos aplicados</h2>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn" onclick="scrollToTarget('indice-principal')">
+            <i data-lucide="arrow-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Voltar ao Índice
+          </button>
+        </div>
+      </div>
+
+      <div class="split-layout-reverse">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Atividade</th>
+                <th>Formato / Objeto</th>
+                <th>Princípios e Conceitos Centrais</th>
+                <th>Paleta / Ferramenta</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="synthesis-table-body">
+              <tr>
+                <td><button type="button" class="inline-link" onclick="scrollToTarget('ad1')"><strong>AD1</strong></button></td>
+                <td>Infográfico promocional</td>
+                <td>Estética anos 1990, computador CRT, hierarquia visual e CTA</td>
+                <td>Cores vibrantes e formas geométricas</td>
+                <td><span class="tag" data-table-status="ad1">Não revisada</span></td>
+              </tr>
+              <tr>
+                <td><button type="button" class="inline-link" onclick="scrollToTarget('ad2')"><strong>AD2</strong></button></td>
+                <td>Painel semântico (Mood Board)</td>
+                <td>Identidade lúdica para software AlfaLeca (4 a 8 anos)</td>
+                <td>Laranja, verde, amarelo e bege</td>
+                <td><span class="tag" data-table-status="ad2">Não revisada</span></td>
+              </tr>
+              <tr>
+                <td><button type="button" class="inline-link" onclick="scrollToTarget('ad3')"><strong>AD3</strong></button></td>
+                <td>Pôster informativo</td>
+                <td>4 princípios de Williams (1995): Contraste, Repetição, Alinhamento, Proximidade</td>
+                <td>Azul-claro, rosa e texto preto</td>
+                <td><span class="tag" data-table-status="ad3">Não revisada</span></td>
+              </tr>
+              <tr>
+                <td><button type="button" class="inline-link" onclick="scrollToTarget('ad4')"><strong>AD4</strong></button></td>
+                <td>Flyer IFMaker</td>
+                <td>Proximidade, alinhamento, repetição, contraste, formas/espaços e imagens</td>
+                <td>Laranja, verde, preto, branco e foto/ícones</td>
+                <td><span class="tag" data-table-status="ad4">Não revisada</span></td>
+              </tr>
+              <tr>
+                <td><button type="button" class="inline-link" onclick="scrollToTarget('forum1')"><strong>Fórum 1</strong></button></td>
+                <td>Auditoria de peças gráficas</td>
+                <td>Verificação dos 4 princípios; crítica ao caso de cosméticos (só 2 princípios)</td>
+                <td>Análise comparativa visual</td>
+                <td><span class="tag" data-table-status="forum1">Não revisada</span></td>
+              </tr>
+              <tr>
+                <td><button type="button" class="inline-link" onclick="scrollToTarget('forum2')"><strong>Fórum 2</strong></button></td>
+                <td>Edição fotográfica</td>
+                <td>Isolamento do sujeito, remoção de distrações e transparência</td>
+                <td>Ferramenta online PicWish</td>
+                <td><span class="tag" data-table-status="forum2">Não revisada</span></td>
+              </tr>
+              <tr>
+                <td><button type="button" class="inline-link" onclick="scrollToTarget('forum3')"><strong>Fórum 3</strong></button></td>
+                <td>Análise de embalagem</td>
+                <td>Psicologia da cor: vermelho cromático quente + branco acromático</td>
+                <td>Lata Coca-Cola (vermelho e branco)</td>
+                <td><span class="tag" data-table-status="forum3">Não revisada</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="label-voice">Incidência dos Conceitos nas 7 Atividades</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Frequência de conceitos explicitados</h3>
+          <div class="divider" style="margin-block: var(--space-sm);"></div>
+          <div class="chart-container">
+            <canvas id="portfolio-concepts-chart" aria-label="Gráfico de barras com a frequência de conceitos de design nas 7 atividades"></canvas>
+          </div>
+          <p class="muted" style="font-size: 0.85rem; margin-top: var(--space-sm);">
+            Contagem direta dos conceitos explicitamente trabalhados e justificados nos documentos de AD1–AD4 e Fóruns 1–3.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="border-top: var(--rule-heavy); padding-top: var(--space-lg); display: grid; gap: var(--space-xs);">
+      <div class="label-voice">Créditos e Fontes do Portfólio</div>
+      <p class="muted" style="font-size: 0.92rem;">
+        Material organizado a partir dos documentos originais da disciplina de Design Gráfico — Curso de Sistemas para Internet (Aldenize Melo da Silva, Camboriú/SC, 2026): Capa do Portfólio, AD1, AD2, AD3, AD4 e Fóruns de Discussão 1, 2 e 3. Referência bibliográfica citada nas fontes: Robin Williams (1995), “Design para quem não é designer”.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TOTAL_ACTIVITIES = 7;
+    const ACTIVITY_IDS = [`ad1`, `ad2`, `ad3`, `ad4`, `forum1`, `forum2`, `forum3`];
+    let reviewedSet = new Set();
+    let sandboxState = {
+      contrast: true,
+      repetition: true,
+      alignment: true,
+      proximity: true
+    };
+
+    function scrollToTarget(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function filterIndex(category, clickedBtn) {
+      const buttons = document.querySelectorAll(`[data-filter-cat]`);
+      buttons.forEach(function(btn) {
+        const isTarget = btn === clickedBtn;
+        btn.classList.toggle(`btn-active`, isTarget);
+        btn.setAttribute(`aria-pressed`, isTarget ? `true` : `false`);
+      });
+
+      const cards = document.querySelectorAll(`#index-cards-grid .index-card`);
+      cards.forEach(function(card) {
+        const cat = card.getAttribute(`data-cat`);
+        const matches = category === `all` || cat === category;
+        card.classList.toggle(`is-dimmed`, !matches);
+      });
+    }
+
+    async function saveReviewedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            reviewed: Array.from(reviewedSet)
+          });
+        } catch (err) {
+          // Ignore sandbox persistence errors gracefully
+        }
+      }
+    }
+
+    function updateReviewUI() {
+      const counter = document.getElementById(`review-counter`);
+      if (counter) {
+        counter.textContent = `${reviewedSet.size} / ${TOTAL_ACTIVITIES}`;
+      }
+
+      ACTIVITY_IDS.forEach(function(id) {
+        const isRev = reviewedSet.has(id);
+        const btn = document.querySelector(`[data-review-btn="${id}"]`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, isRev ? `true` : `false`);
+          btn.classList.toggle(`btn-reviewed`, isRev);
+          btn.textContent = isRev ? `Revisada ✓` : `Marcar como revisada`;
+        }
+        const statusCell = document.querySelector(`[data-table-status="${id}"]`);
+        if (statusCell) {
+          statusCell.textContent = isRev ? `Revisada` : `Não revisada`;
+          statusCell.classList.toggle(`tag-positive`, isRev);
+        }
+      });
+    }
+
+    function toggleReview(id, btn) {
+      if (reviewedSet.has(id)) {
+        reviewedSet.delete(id);
+      } else {
+        reviewedSet.add(id);
+      }
+      updateReviewUI();
+      saveReviewedState();
+    }
+
+    /* AD1: Hierarquia Visual */
+    function setAd1Layer(mode, clickedBtn) {
+      const btns = document.querySelectorAll(`[data-ad1-mode]`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`btn-active`, b === clickedBtn);
+      });
+
+      const z1 = document.getElementById(`ad1-zone-1`);
+      const z2 = document.getElementById(`ad1-zone-2`);
+      const z3 = document.getElementById(`ad1-zone-3`);
+      const note = document.getElementById(`ad1-inspector-note`);
+      const flowSteps = document.querySelectorAll(`[data-flow-step]`);
+
+      if (!z1 || !z2 || !z3) return;
+
+      [z1, z2, z3].forEach(function(z) {
+        z.classList.remove(`zone-dim`, `zone-focus`);
+      });
+
+      flowSteps.forEach(function(step) {
+        step.classList.toggle(`is-hidden`, mode !== `flow`);
+      });
+
+      if (mode === `l1`) {
+        z1.classList.add(`zone-focus`);
+        z2.classList.add(`zone-dim`);
+        z3.classList.add(`zone-dim`);
+        if (note) note.textContent = `Nível 1: Nome, profissão e o computador CRT captam a atenção imediata com cores vibrantes e formas geométricas dos anos 1990.`;
+      } else if (mode === `l2`) {
+        z1.classList.add(`zone-dim`);
+        z2.classList.add(`zone-focus`);
+        z3.classList.add(`zone-dim`);
+        if (note) note.textContent = `Nível 2: A lista estruturada organiza os serviços oferecidos de forma clara, reforçando profissionalismo e clareza.`;
+      } else if (mode === `l3`) {
+        z1.classList.add(`zone-dim`);
+        z2.classList.add(`zone-dim`);
+        z3.classList.add(`zone-focus`);
+        if (note) note.textContent = `Nível 3: Contatos e chamada para ação encerram a leitura com destaque cromático para converter o interesse do público-alvo.`;
+      } else if (mode === `flow`) {
+        if (note) note.textContent = `Mapa de leitura: o olhar parte do topo (identidade e CRT), desce para os serviços e finaliza nos contatos e chamada para ação.`;
+      } else {
+        if (note) note.textContent = `Selecione uma camada ao lado para isolar os níveis de leitura planejados no infográfico.`;
+      }
+    }
+
+    /* AD2: Mood Board AlfaLeca */
+    function selectMoodConcept(concept, clickedBtn) {
+      const btns = document.querySelectorAll(`[data-mood-btn]`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`btn-active`, b === clickedBtn);
+      });
+
+      const tiles = document.querySelectorAll(`[data-mood-tile]`);
+      tiles.forEach(function(tile) {
+        const key = tile.getAttribute(`data-mood-tile`);
+        if (concept === `all`) {
+          tile.classList.remove(`zone-dim`, `is-selected`);
+        } else {
+          const match = key === concept;
+          tile.classList.toggle(`is-selected`, match);
+          tile.classList.toggle(`zone-dim`, !match);
+        }
+      });
+
+      const readout = document.getElementById(`ad2-semantic-readout`);
+      if (!readout) return;
+
+      const descriptions = {
+        all: `Paleta completa em laranja, verde, amarelo e bege: sintetiza energia, criatividade, acolhimento e tranquilidade para crianças em fase de alfabetização (4 a 8 anos).`,
+        energia: `Laranja — Energia e Brincadeira: estimula o entusiasmo infantil e associa a alfabetização a momentos alegres e interativos.`,
+        descoberta: `Verde — Descoberta e Curiosidade: evoca exploração, equilíbrio e aprendizado contínuo por meio da experimentação.`,
+        criatividade: `Amarelo — Criatividade e Alfabetização: ilumina traços suaves e expressivos, reforçando a proposta pedagógica lúdica da AlfaLeca.`,
+        acolhimento: `Bege — Acolhimento e Tranquilidade: cria base visual confortável e segura para crianças de 4 a 8 anos e seus responsáveis.`
+      };
+      const p = readout.querySelector(`p`);
+      if (p) p.textContent = descriptions[concept] || descriptions.all;
+    }
+
+    /* AD3: Laboratório dos 4 Princípios */
+    function updateSandboxDOM() {
+      const stage = document.getElementById(`ad3-sandbox`);
+      if (!stage) return;
+
+      stage.classList.toggle(`has-contrast`, sandboxState.contrast);
+      stage.classList.toggle(`has-repetition`, sandboxState.repetition);
+      stage.classList.toggle(`has-alignment`, sandboxState.alignment);
+      stage.classList.toggle(`has-proximity`, sandboxState.proximity);
+
+      const map = {
+        contrast: `sb-btn-contrast`,
+        repetition: `sb-btn-repetition`,
+        alignment: `sb-btn-alignment`,
+        proximity: `sb-btn-proximity`
+      };
+      Object.keys(map).forEach(function(k) {
+        const btn = document.getElementById(map[k]);
+        if (btn) {
+          btn.classList.toggle(`btn-active`, sandboxState[k]);
+          btn.setAttribute(`aria-pressed`, sandboxState[k] ? `true` : `false`);
+        }
+      });
+
+      const activeNames = [];
+      if (sandboxState.contrast) activeNames.push(`Contraste`);
+      if (sandboxState.repetition) activeNames.push(`Repetição`);
+      if (sandboxState.alignment) activeNames.push(`Alinhamento`);
+      if (sandboxState.proximity) activeNames.push(`Proximidade`);
+
+      const statusBox = document.getElementById(`ad3-sandbox-status`);
+      if (statusBox) {
+        const p = statusBox.querySelector(`p`);
+        if (p) {
+          if (activeNames.length === 4) {
+            p.textContent = `4 de 4 princípios ativos: contraste de cabeçalho, repetição de molduras rosas, alinhamento em grade dupla e proximidade entre rótulo e descrição.`;
+          } else if (activeNames.length === 0) {
+            p.textContent = `0 de 4 princípios ativos: sem contraste, repetição, alinhamento ou proximidade, os blocos perdem hierarquia e parecem dispersos.`;
+          } else {
+            p.textContent = `${activeNames.length} de 4 princípios ativos (${activeNames.join(`, `)}): observe como os elementos desligados afetam a leitura do conjunto.`;
+          }
+        }
+      }
+    }
+
+    function toggleSandboxPrinciple(key, btn) {
+      sandboxState[key] = !sandboxState[key];
+      updateSandboxDOM();
+    }
+
+    function setAllSandbox(value) {
+      sandboxState.contrast = value;
+      sandboxState.repetition = value;
+      sandboxState.alignment = value;
+      sandboxState.proximity = value;
+      updateSandboxDOM();
+    }
+
+    /* AD4: Flyer IFMaker 6 Lentes */
+    function setAd4Lens(lens, clickedBtn) {
+      const btns = document.querySelectorAll(`[data-ad4-lens]`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`btn-active`, b === clickedBtn);
+      });
+
+      const zones = {
+        header: document.getElementById(`ad4-zone-header`),
+        words: document.getElementById(`ad4-zone-words`),
+        photo: document.getElementById(`ad4-zone-photo`),
+        pillars: document.getElementById(`ad4-zone-pillars`),
+        cta: document.getElementById(`ad4-zone-cta`),
+        shapes: document.getElementById(`ad4-zone-shapes`)
+      };
+
+      Object.keys(zones).forEach(function(k) {
+        if (zones[k]) {
+          zones[k].classList.remove(`zone-dim`, `zone-focus`);
+        }
+      });
+
+      const titleEl = document.getElementById(`ad4-lens-title`);
+      const textEl = document.getElementById(`ad4-lens-text`);
+
+      const data = {
+        all: {
+          title: `Visão Integrada dos 6 Elementos`,
+          text: `O uso dos elementos básicos do design no flyer do IFMaker organiza as informações, destaca as mensagens principais e divulga visualmente a proposta do laboratório.`,
+          focus: []
+        },
+        '1': {
+          title: `1. Proximidade`,
+          text: `Reúne informações relacionadas na parte inferior em três grupos definidos: apoio aos professores e técnicos, estímulo aos estudantes protagonistas e conexão entre conhecimento e realidade.`,
+          focus: [`pillars`]
+        },
+        '2': {
+          title: `2. Alinhamento`,
+          text: `Organiza títulos, textos e imagens seguindo uma estrutura visual alinhada, transmitindo ordem e profissionalismo e evitando que as informações pareçam dispersas.`,
+          focus: [`header`, `pillars`]
+        },
+        '3': {
+          title: `3. Repetição`,
+          text: `Mantém identidade visual e unidade do material por meio da repetição das cores laranja, verde, preto e branco, além de blocos e formas padronizadas que reforçam a marca IFMaker.`,
+          focus: [`pillars`, `cta`, `shapes`]
+        },
+        '4': {
+          title: `4. Contraste`,
+          text: `Promove diferenciação e destaca o essencial: o laranja da palavra Maker e da faixa “Venha conhecer e faça parte!” contrasta com o fundo branco para atrair o leitor.`,
+          focus: [`header`, `cta`]
+        },
+        '5': {
+          title: `5. Uso de formas e espaços`,
+          text: `As formas geométricas verdes e vermelhas na base decoram e dividem o espaço com criatividade, enquanto os espaços em branco impedem excesso de informações e valorizam textos e imagens.`,
+          focus: [`words`, `shapes`]
+        },
+        '6': {
+          title: `6. Utilização de imagens`,
+          text: `A fotografia dos três estudantes trabalhando em um protótipo demonstra o fazer prático em equipe, apoiada pelos ícones de pessoas, capelo e globo para representar objetivos do laboratório.`,
+          focus: [`photo`, `pillars`]
+        }
+      };
+
+      const entry = data[lens] || data.all;
+      if (titleEl) titleEl.textContent = entry.title;
+      if (textEl) textEl.textContent = entry.text;
+
+      if (entry.focus.length > 0) {
+        Object.keys(zones).forEach(function(k) {
+          if (!zones[k]) return;
+          if (entry.focus.indexOf(k) !== -1) {
+            zones[k].classList.add(`zone-focus`);
+          } else {
+            zones[k].classList.add(`zone-dim`);
+          }
+        });
+      }
+    }
+
+    /* Fórum 1: Simulação Cosméticos */
+    function toggleCosmeticsFix(btn) {
+      const isFixed = btn.getAttribute(`aria-pressed`) === `true`;
+      const next = !isFixed;
+      btn.setAttribute(`aria-pressed`, next ? `true` : `false`);
+      btn.classList.toggle(`btn-active`, next);
+      btn.textContent = next ? `Voltar ao Original (2/4)` : `Simular Repetição + Contraste nos Cosméticos`;
+
+      const badge = document.getElementById(`f1-cosmetics-badge`);
+      const titleBox = document.getElementById(`f1-cosmetics-title`);
+      const bodyBox = document.getElementById(`f1-cosmetics-body`);
+      const p3 = document.getElementById(`f1-p3`);
+      const p4 = document.getElementById(`f1-p4`);
+
+      if (badge) {
+        badge.textContent = next ? `4 / 4 (Simulado)` : `2 / 4 (Original)`;
+        badge.classList.toggle(`tag-positive`, next);
+        badge.classList.toggle(`tag-yellow`, !next);
+      }
+      if (titleBox) {
+        titleBox.style.background = next ? `var(--primary)` : `transparent`;
+        titleBox.style.padding = next ? `var(--space-sm)` : `var(--space-xs) 0`;
+        const span = titleBox.querySelector(`span`);
+        if (span) {
+          span.style.color = next ? `var(--on-primary)` : `var(--on-surface-variant)`;
+          span.style.fontWeight = next ? `700` : `400`;
+        }
+      }
+      if (bodyBox) {
+        bodyBox.style.borderLeft = next ? `4px solid var(--tertiary)` : `1px solid var(--outline-variant)`;
+      }
+      if (p3) {
+        p3.classList.toggle(`muted`, !next);
+        p3.innerHTML = next
+          ? `<strong>Repetição ✓:</strong> barra lateral e ritmo visual padronizados`
+          : `<strong>Repetição ✗:</strong> sem padrão visual recorrente`;
+      }
+      if (p4) {
+        p4.classList.toggle(`muted`, !next);
+        p4.innerHTML = next
+          ? `<strong>Contraste ✓:</strong> cabeçalho invertido destaca a marca`
+          : `<strong>Contraste ✗:</strong> baixa diferenciação de peso e cor`;
+      }
+    }
+
+    /* Fórum 2: PicWish Split Comparator */
+    function updatePicwishSplit(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      const after = document.getElementById(`picwish-after`);
+      const divider = document.getElementById(`picwish-divider`);
+      const label = document.getElementById(`picwish-pct`);
+
+      if (after) after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      if (divider) divider.style.left = `${pct}%`;
+      if (label) label.textContent = `${pct}%`;
+    }
+
+    function setPicwishContext(ctx, clickedBtn) {
+      const btns = document.querySelectorAll(`[data-pw-ctx]`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`btn-active`, b === clickedBtn);
+      });
+      const after = document.getElementById(`picwish-after`);
+      if (!after) return;
+      after.classList.remove(`ctx-slide`, `ctx-poster`);
+      if (ctx === `slide`) after.classList.add(`ctx-slide`);
+      if (ctx === `poster`) after.classList.add(`ctx-poster`);
+    }
+
+    /* Fórum 3: Analisador Coca-Cola */
+    function setCokeMode(mode, clickedBtn) {
+      const btns = document.querySelectorAll(`[data-coke-mode]`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`btn-active`, b === clickedBtn);
+      });
+
+      const body = document.getElementById(`coke-can-body`);
+      const wave = document.getElementById(`coke-can-wave`);
+      const word = document.getElementById(`coke-can-wordmark`);
+      const tag = document.getElementById(`coke-tag`);
+      const heading = document.getElementById(`coke-heading`);
+      const desc = document.getElementById(`coke-desc`);
+      const attrs = document.getElementById(`coke-attrs`);
+
+      if (!body || !wave || !word) return;
+
+      if (mode === `red`) {
+        body.setAttribute(`fill`, `var(--specimen-f3-red)`);
+        wave.setAttribute(`stroke`, `var(--specimen-f3-red)`);
+        word.setAttribute(`fill`, `var(--specimen-f3-red)`);
+        if (tag) tag.textContent = `Cor Cromática Quente · Vermelho`;
+        if (heading) heading.textContent = `Forte impacto visual, energia e emoção`;
+        if (desc) desc.textContent = `O vermelho atua como cor cromática quente que atrai o olhar imediatamente e gera associação emocional com vitalidade e felicidade.`;
+        if (attrs) attrs.innerHTML = `<span class="tag">Cor Quente</span><span class="tag">Energia</span><span class="tag">Emoção</span><span class="tag">Impacto Visual</span>`;
+      } else if (mode === `white`) {
+        body.setAttribute(`fill`, `var(--outline)`);
+        wave.setAttribute(`stroke`, `var(--specimen-f3-white)`);
+        word.setAttribute(`fill`, `var(--specimen-f3-white)`);
+        if (tag) tag.textContent = `Cor Acromática · Branco`;
+        if (heading) heading.textContent = `Simplicidade, clareza e equilíbrio`;
+        if (desc) desc.textContent = `O branco atua como cor acromática aplicada na marca e nos traços gráficos, promovendo leitura nítida, contraste e reconhecimento imediato.`;
+        if (attrs) attrs.innerHTML = `<span class="tag">Acromática</span><span class="tag">Simplicidade</span><span class="tag">Clareza</span><span class="tag">Equilíbrio</span>`;
+      } else {
+        body.setAttribute(`fill`, `var(--specimen-f3-red)`);
+        wave.setAttribute(`stroke`, `var(--specimen-f3-white)`);
+        word.setAttribute(`fill`, `var(--specimen-f3-white)`);
+        if (tag) tag.textContent = `Cromática + Acromática`;
+        if (heading) heading.textContent = `Equilíbrio entre impacto emocional e clareza visual`;
+        if (desc) desc.textContent = `A união do vermelho quente com a tipografia branca cria contraste máximo na gôndola e transmite energia, felicidade, simplicidade e reconhecimento instantâneo.`;
+        if (attrs) attrs.innerHTML = `<span class="tag">Energia</span><span class="tag">Felicidade</span><span class="tag">Simplicidade</span><span class="tag">Reconhecimento</span>`;
+      }
+    }
+
+    /* Chart.js — Incidência dos conceitos nas 7 atividades */
+    function renderConceptsChart() {
+      const canvas = document.getElementById(`portfolio-concepts-chart`);
+      if (!canvas || typeof window.Chart !== `function`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cRed = styles.getPropertyValue(`--data-1`).trim();
+      const cBlue = styles.getPropertyValue(`--data-2`).trim();
+      const cBlack = styles.getPropertyValue(`--data-3`).trim();
+      const cInk = styles.getPropertyValue(`--on-surface`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+
+      new window.Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `Uso estratégico de cores`,
+            `Contraste`,
+            `Alinhamento`,
+            `Proximidade`,
+            `Tipografia & hierarquia`,
+            `Repetição`,
+            `Uso de imagens & recorte`
+          ],
+          datasets: [{
+            label: `Atividades que abordam o conceito (de 7)`,
+            data: [5, 4, 4, 4, 4, 3, 3],
+            backgroundColor: [cRed, cBlue, cBlack, cBlue, cBlack, cRed, cBlue],
+            borderColor: cInk,
+            borderWidth: 2,
+            borderRadius: 0
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: cInk,
+              cornerRadius: 0,
+              callbacks: {
+                label: function(ctx) {
+                  return `${ctx.raw} de 7 atividades`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 7,
+              ticks: {
+                stepSize: 1,
+                color: cInk,
+                font: { family: `'Space Grotesk', sans-serif`, weight: `700`, size: 12 }
+              },
+              grid: { color: cGrid },
+              border: { color: cInk, width: 2 }
+            },
+            y: {
+              ticks: {
+                color: cInk,
+                font: { family: `'Space Grotesk', sans-serif`, weight: `700`, size: 12 }
+              },
+              grid: { display: false },
+              border: { color: cInk, width: 2 }
+            }
+          }
+        }
+      });
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.reviewed)) {
+            reviewedSet = new Set(saved.reviewed.filter(function(id) {
+              return ACTIVITY_IDS.indexOf(id) !== -1;
+            }));
+          }
+        } catch (err) {
+          // Ignore state restore error
+        }
+      }
+
+      updateReviewUI();
+      updatePicwishSplit(50);
+      renderConceptsChart();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
